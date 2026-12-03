@@ -24,7 +24,7 @@ INSERT INTO Customer (customer_id,cust_name,city,grade,Salesman_id) VALUES
     ("3002", "nick rimando", "new York", "100", "5001"),
     ("3007", "brad davis", "new York", "200", "5001"),
     ("3005", "graham zusi", "california", "200", "5002"),
-    ("3008", "julian green" "london", "300", "5002"),
+    ("3008", "julian green", "london", "300", "5002"),
     ("3004", "fablian johnson", "paris", "300", "5002"),
     ("3009", "geoff cameron", "berlin", "100", "5003"),
     ("3003", "jozy altidor", "moscow", "200", "5007"),
@@ -55,7 +55,7 @@ JOIN Salesman ON Customer.Salesman_id = Salesman.Salesman_id;
 SELECT Orders.ord_no, Customer.cust_name, Orders.customer_id, Orders.Salesman_id
 FROM Orders
 JOIN Customer ON Orders.customer_id = Customer.customer_id
-JOIN Salesman ON Orders.Salesman_id, Salesman.Salesman_id
+JOIN Salesman ON Orders.Salesman_id = Salesman.Salesman_id
 WHERE Customer.city <> Salesman.city;
 
 SELECT Orders.ord_no, Customer.cust_name
